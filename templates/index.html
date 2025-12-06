@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+
+    <!-- Hero / Weather Input -->
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <img src="https://cdn-icons-gif.flaticon.com/14822/14822094.gif" class="w-24 h-24 mx-auto mb-4"
+                alt="Weather Animation">
+            <h2 class="card-title justify-center mb-4">Cek Perkiraan Cuaca !!</h2>
+            <form method="POST" class="join w-full justify-center">
+                <input type="text" name="city" class="input input-bordered join-item w-full max-w-md"
+                    placeholder="Nama Kota (Ex: Jakarta)..." required>
+                <button class="btn btn-primary join-item">Cek !!</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Weather Result -->
+    {% if weather %}
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Hasil Prakiraan</h2>
+            <div class="overflow-x-auto">
+                <table class="table table-zebra text-center">
+                    <thead>
+                        <tr>
+                            <th>Hari/Tanggal</th>
+                            <th>Suhu Siang (°C)</th>
+                            <th>Suhu Malam (°C)</th>
+                            <th>Kondisi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for w in weather %}
+                        <tr>
+                            <td>
+                                <div class="font-bold">{{ w.day }}</div>
+                                <div class="text-xs opacity-50">{{ w.date }}</div>
+                            </td>
+                            <td class="font-bold text-warning">{{ w.temp_siang }}°C</td>
+                            <td class="font-bold text-info">{{ w.temp_malam }}°C</td>
+                            <td class="capitalize badge badge-ghost mt-2">{{ w.desc }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-center">
+    <div class="card w-full max-w-2xl bg-base-100 shadow-xl">
+        <div class="card-body text-center">
+
+            <!-- Score Badge -->
+            <div class="badge badge-lg badge-accent mx-auto mb-4 p-4 font-bold text-lg text-accent-content">
+                Total Score: {{ current_user.score }}
+            </div>
+
+            <!-- Question -->
+            <h2 class="text-2xl font-bold my-6">{{ q.text }}</h2>
+
+            <!-- Answers -->
+            <form method="POST">
+                <input type="hidden" name="question_id" value="{{ q.id }}">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for choice in q.choices %}
+                    <button name="answer" value="{{ choice }}"
+                        class="btn btn-outline btn-primary h-auto py-4 text-lg hover:scale-105 transition-transform">
+                        {{ choice }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
