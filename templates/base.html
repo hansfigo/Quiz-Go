@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="nord">
+<html lang="en" data-theme="black">
 
 <head>
     <meta charset="utf-8">
@@ -7,117 +7,146 @@
     <title>{{ title if title else 'Quiz Go' }}</title>
     <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5692/5692030.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#39C5BB',
+                        secondary: '#E91E63',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        brand: ['Anton', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(#222 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-active {
+            border-right: 4px solid #E91E63;
+            background: linear-gradient(90deg, rgba(233, 30, 99, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+            color: #E91E63;
+        }
+    </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-base-200 font-sans">
+<body class="min-h-screen text-gray-200">
 
-    <!-- Navbar -->
-    <div class="navbar bg-base-100 shadow-md">
-        <div class="container mx-auto">
-            <div class="flex-1">
-                <a class="btn btn-ghost text-xl" href="{{ url_for('home') }}">
-                    <img src="https://cdn-icons-png.flaticon.com/512/5692/5692030.png" alt="Icon" class="w-8 h-8 mr-2">
-                    Quiz Go
-                </a>
-            </div>
-            <div class="flex-none">
-                <ul class="menu menu-horizontal px-1 gap-2">
-                    <li><a href="{{ url_for('home') }}">Home</a></li>
-                    {% if current_user.is_authenticated %}
-                    <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
-                    <li><a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
-                    <li><a class="btn btn-sm text-white btn-error" href="{{ url_for('logout') }}">Logout</a></li>
-                    {% else %}
-                    <li><a class="btn btn-sm btn-outline " href="{{ url_for('login') }}">Login</a></li>
-                    <li><a class="btn btn-sm btn-primary text-white" href="{{ url_for('register') }}">Register</a></li>
-                    {% endif %}
-                </ul>
-            </div>
+    <aside class="fixed top-0 left-0 h-full w-64 bg-black border-r border-gray-800 flex flex-col z-50">
+        <div class="p-6 border-b border-gray-800 mb-6">
+            <a href="{{ url_for('home') }}" class="flex items-center gap-3 group">
+                <img src="https://cdn-icons-png.flaticon.com/512/5692/5692030.png" alt="Icon"
+                    class="w-10 h-10 group-hover:rotate-12 transition-transform">
+                <span class="text-3xl brand-font text-white"><span class="text-primary">QUIZ</span>GO</span>
+            </a>
         </div>
-    </div>
 
-    <!-- Main Content -->
-    <div class="container mx-auto px-4 py-8 flex-grow">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        <div class="toast toast-top toast-center z-50">
-            {% for category, message in messages %}
-            <div class="alert alert-{{ category }} shadow-lg">
-                <span>{{ message }}</span>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-        {% endwith %}
-        {% block content %}{% endblock %}
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer footer-center p-10 bg-base-300 text-base-content mt-auto rounded">
-        <nav class="grid grid-flow-col gap-4">
-            <a href="https://hansfigo.vercel.app" target="_blank" class="hover:text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="feather feather-globe">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path
-                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                    </path>
-                </svg>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="{{ url_for('home') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase hover:text-primary transition-colors {{ 'sidebar-active' if request.endpoint == 'home' else 'text-gray-400' }}">
+                Home
             </a>
-            <a href="https://instagram.com/hans.figo" target="_blank" class="hover:text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="feather feather-instagram">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('quiz') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase hover:text-primary transition-colors {{ 'sidebar-active' if request.endpoint == 'quiz' else 'text-gray-400' }}">
+                Quiz
             </a>
-            <a href="https://www.linkedin.com/in/claudio-hans-figo/" target="_blank" class="hover:text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="feather feather-linkedin">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                </svg>
+            <a href="{{ url_for('leaderboard') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase hover:text-primary transition-colors {{ 'sidebar-active' if request.endpoint == 'leaderboard' else 'text-gray-400' }}">
+                Leaderboard
             </a>
-            <a href="https://github.com/hansfigo" target="_blank" class="hover:text-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="feather feather-github">
-                    <path
-                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                    </path>
-                </svg>
+            <a href="{{ url_for('logout') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase text-gray-400 hover:text-red-500 transition-colors">
+                Logout
             </a>
+            {% else %}
+            <a href="{{ url_for('login') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase hover:text-primary transition-colors {{ 'sidebar-active' if request.endpoint == 'login' else 'text-gray-400' }}">
+                Login
+            </a>
+            <a href="{{ url_for('register') }}"
+                class="block px-4 py-3 font-bold text-lg uppercase hover:text-primary transition-colors {{ 'sidebar-active' if request.endpoint == 'register' else 'text-gray-400' }}">
+                Register
+            </a>
+            {% endif %}
         </nav>
-        <aside>
-            <p class="font-bold flex items-center gap-2">
-                Copyright © 2025 - Develop by Claudio Hans Figo
-                <img src="https://i.giphy.com/Hx48Na3LBp1Dy.webp" class="w-6 h-6 inline-block" alt="Parrot">
+
+        <div class="p-6 border-t border-gray-800">
+            <div class="flex gap-4 justify-center mb-4 text-gray-500">
+                <a href="https://hansfigo.vercel.app" target="_blank" class="hover:text-primary"><svg class="w-5 h-5"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg></a>
+                <a href="https://instagram.com/hans.figo" target="_blank" class="hover:text-secondary"><svg
+                        class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg></a>
+                <a href="https://github.com/hansfigo" target="_blank" class="hover:text-white"><svg class="w-5 h-5"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                        </path>
+                    </svg></a>
+            </div>
+            <p class="text-xs text-gray-600 font-bold text-center">
+                DEV BY HANS FIGO
             </p>
-        </aside>
-    </footer>
+        </div>
+    </aside>
+
+    <main class="ml-64 p-8 min-h-screen">
+        <div class="max-w-5xl mx-auto">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="toast toast-top toast-end z-50">
+                {% for category, message in messages %}
+                <div
+                    class="alert rounded-none border-l-4 {{ 'border-green-500 text-green-400' if category == 'success' else 'border-red-500 text-red-500' }} shadow-lg bg-gray-900 mb-2">
+                    <span class="font-bold uppercase tracking-wider">{{ message }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
 
     <script>
-        console.log("%c figo was here ehehe", "color: #bada55; font-size: 20px; font-weight: bold; text-shadow: 2px 2px 0px #000;");
-
+        console.log("%c figo was here", "color: #39C5BB; font-size: 20px; font-weight: bold;");
         setTimeout(() => {
             const toasts = document.querySelectorAll('.toast');
             toasts.forEach(t => t.remove());
         }, 3000);
-
-        if (document.querySelector('.alert-success')) {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
+        if (document.querySelector('.border-green-500')) {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#39C5BB', '#E91E63'] });
         }
     </script>
 </body>

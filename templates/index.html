@@ -1,50 +1,60 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="max-w-4xl mx-auto space-y-8">
+<div class="space-y-12">
 
-    <!-- Hero / Weather Input -->
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <img src="https://cdn-icons-gif.flaticon.com/14822/14822094.gif" class="w-24 h-24 mx-auto mb-4"
-                alt="Weather Animation">
-            <h2 class="card-title justify-center mb-4">Cek Perkiraan Cuaca !!</h2>
-            <form method="POST" class="join w-full justify-center">
-                <input type="text" name="city" class="input input-bordered join-item w-full max-w-md"
-                    placeholder="Nama Kota (Ex: Jakarta)..." required>
-                <button class="btn btn-primary join-item">Cek !!</button>
-            </form>
+    <div class="card rounded-none border-l-8 border-primary bg-black shadow-none p-0">
+        <div class="card-body p-8 flex flex-col md:flex-row items-center gap-8">
+            <img src="https://cdn-icons-gif.flaticon.com/14822/14822094.gif" class="w-32 h-32" alt="Weather Animation">
+            <div class="flex-1 w-full relative z-10">
+                <h2 class="text-4xl font-bold uppercase mb-2 text-white italic tracking-wider">CHECK <span
+                        class="text-primary">WEATHER</span> DULU !!</h2>
+                <div class="h-1 w-32 bg-secondary mb-6"></div>
+                <form method="POST" class="flex w-full">
+                    <input type="text" name="city"
+                        class="input rounded-none input-bordered border-2 border-gray-700 bg-gray-900 text-white w-full focus:border-primary focus:outline-none h-14 text-lg"
+                        placeholder="NAMA KOTA (EX: JAKARTA)..." required>
+                    <button
+                        class="btn rounded-none bg-primary hover:bg-teal-400 text-black border-none h-14 px-8 font-bold text-lg uppercase tracking-widest">
+                        CHECK
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <!-- Weather Result -->
     {% if weather %}
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <h2 class="card-title mb-4">Hasil Prakiraan</h2>
-            <div class="overflow-x-auto">
-                <table class="table table-zebra text-center">
-                    <thead>
-                        <tr>
-                            <th>Hari/Tanggal</th>
-                            <th>Suhu Siang (°C)</th>
-                            <th>Suhu Malam (°C)</th>
-                            <th>Kondisi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for w in weather %}
-                        <tr>
-                            <td>
-                                <div class="font-bold">{{ w.day }}</div>
-                                <div class="text-xs opacity-50">{{ w.date }}</div>
-                            </td>
-                            <td class="font-bold text-warning">{{ w.temp_siang }}°C</td>
-                            <td class="font-bold text-info">{{ w.temp_malam }}°C</td>
-                            <td class="capitalize badge badge-ghost mt-2">{{ w.desc }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+    <div class="relative">
+        <div class="absolute -top-4 -left-4 w-full h-full border-4 border-gray-800 z-0"></div>
+        <div class="card rounded-none bg-white z-10 border-4 border-black relative">
+            <div class="card-body">
+                <h2 class="text-3xl font-bold mb-6 text-black uppercase border-b-4 border-secondary inline-block pb-2">
+                    Weather Forecast Result</h2>
+                <div class="overflow-x-auto">
+                    <table class="table text-center">
+                        <thead>
+                            <tr class="text-black border-b-4 border-black text-lg uppercase">
+                                <th>Day / Date</th>
+                                <th>Day Temp</th>
+                                <th>Night Temp</th>
+                                <th>Condition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for w in weather %}
+                            <tr class="border-b border-gray-300 hover:bg-primary/10 transition-colors">
+                                <td class="text-left pl-8">
+                                    <div class="font-black text-xl text-black">{{ w.day }}</div>
+                                    <div class="text-sm text-gray-500 font-bold">{{ w.date }}</div>
+                                </td>
+                                <td class="font-black text-2xl text-secondary italic">{{ w.temp_siang }}°C</td>
+                                <td class="font-bold text-xl text-primary">{{ w.temp_malam }}°C</td>
+                                <td><span class="badge rounded-none bg-black text-white p-3 font-bold uppercase">{{
+                                        w.desc }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

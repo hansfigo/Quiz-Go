@@ -1,24 +1,27 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="flex justify-center">
-    <div class="card w-full max-w-2xl bg-base-100 shadow-xl">
-        <div class="card-body text-center">
+    <div class="card rounded-none w-full max-w-2xl bg-black border-4 border-primary shadow-[10px_10px_0px_0px_#39C5BB]">
+        <div class="card-body text-center p-12">
 
             <!-- Score Badge -->
-            <div class="badge badge-lg badge-accent mx-auto mb-4 p-4 font-bold text-lg text-accent-content">
-                Total Score: {{ current_user.score }}
+            <div class="inline-block mx-auto mb-8">
+                <div
+                    class="bg-secondary text-white font-black text-2xl px-6 py-2 uppercase tracking-widest border-2 border-white transform -skew-x-12">
+                    Score: {{ current_user.score }}
+                </div>
             </div>
 
             <!-- Question -->
-            <h2 class="text-2xl font-bold my-6">{{ q.text }}</h2>
+            <h2 class="text-4xl font-bold my-8 text-white leading-tight font-brand">{{ q.text }}</h2>
 
             <!-- Answers -->
             <form method="POST">
                 <input type="hidden" name="question_id" value="{{ q.id }}">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {% for choice in q.choices %}
                     <button name="answer" value="{{ choice }}"
-                        class="btn btn-outline btn-primary h-auto py-4 text-lg hover:scale-105 transition-transform">
+                        class="btn rounded-none h-auto py-6 text-xl bg-transparent border-4 border-white text-white hover:bg-primary hover:border-primary hover:text-black hover:-translate-y-1 transition-all uppercase font-bold">
                         {{ choice }}
                     </button>
                     {% endfor %}

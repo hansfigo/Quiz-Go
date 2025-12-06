@@ -1,55 +1,64 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="flex justify-center items-center min-h-[60vh]">
-    <div class="card w-96 bg-base-100 shadow-xl">
+    <div class="card w-96 bg-black border-4 border-primary rounded-none shadow-[8px_8px_0px_0px_rgba(233,30,99,1)]">
         <figure class="px-10 pt-10">
-            <h2 class="card-title text-2xl font-bold">{{ 'Create New Account' if mode == 'register' else 'Login to
-                Account' }}
+            <h2 class="card-title text-3xl font-black text-white italic tracking-widest uppercase">{{ 'Create New
+                Account' if mode == 'register' else 'Login to Account' }}
             </h2>
         </figure>
         <div class="card-body items-center text-center">
             <form method="POST" class="form-control w-full max-w-xs space-y-4">
 
                 <div class="w-full">
-                    <label class="label"><span class="label-text">Username</span></label>
-                    <input type="text" name="username" placeholder="Type here" class="input input-bordered w-full"
+                    <label class="label"><span class="label-text text-white font-bold uppercase">Username</span></label>
+                    <input type="text" name="username" placeholder="Type here"
+                        class="input input-bordered rounded-none border-2 border-gray-700 bg-gray-900 text-white w-full focus:border-secondary focus:outline-none"
                         required />
                 </div>
 
                 {% if mode == 'register' %}
                 <div class="w-full">
-                    <label class="label"><span class="label-text">Nickname</span></label>
-                    <input type="text" name="nickname" placeholder="Tampilan di leaderboard"
-                        class="input input-bordered w-full" required />
+                    <label class="label"><span class="label-text text-white font-bold uppercase">Nickname</span></label>
+                    <input type="text" name="nickname" placeholder="Display name di Leaderboard"
+                        class="input input-bordered rounded-none border-2 border-gray-700 bg-gray-900 text-white w-full focus:border-secondary focus:outline-none"
+                        required />
                 </div>
                 {% endif %}
 
                 <div class="w-full">
-                    <label class="label"><span class="label-text">Password</span></label>
-                    <input type="password" name="password" placeholder="********" class="input input-bordered w-full"
+                    <label class="label"><span class="label-text text-white font-bold uppercase">Password</span></label>
+                    <input type="password" name="password" placeholder="********"
+                        class="input input-bordered rounded-none border-2 border-gray-700 bg-gray-900 text-white w-full focus:border-secondary focus:outline-none"
                         required />
                 </div>
 
                 {% if mode == 'register' %}
                 <div class="w-full">
-                    <label class="label"><span class="label-text">Konfirmasi Password</span></label>
-                    <input type="password" name="confirm" placeholder="********" class="input input-bordered w-full"
+                    <label class="label"><span class="label-text text-white font-bold uppercase">Konfirmasi
+                            Password</span></label>
+                    <input type="password" name="confirm" placeholder="********"
+                        class="input input-bordered rounded-none border-2 border-gray-700 bg-gray-900 text-white w-full focus:border-secondary focus:outline-none"
                         required />
                 </div>
                 {% endif %}
 
                 <div class="card-actions w-full mt-6">
-                    <button class="btn btn-primary w-full">{{ 'Register Now' if mode == 'register' else 'Login'
+                    <button
+                        class="btn btn-primary bg-secondary hover:bg-pink-600 border-none rounded-none text-white font-black uppercase tracking-widest w-full">{{
+                        'Register Now' if mode == 'register' else 'Login'
                         }}</button>
                 </div>
             </form>
 
-            <div class="divider">OR</div>
+            <div class="divider before:bg-gray-700 after:bg-gray-700 text-gray-500">OR</div>
 
             {% if mode == 'register' %}
-            <a href="{{ url_for('login') }}" class="link link-hover text-sm">Udah punya akun? Login.</a>
+            <a href="{{ url_for('login') }}" class="link link-hover text-sm text-primary font-bold uppercase">Udah punya
+                akun? Login.</a>
             {% else %}
-            <a href="{{ url_for('register') }}" class="link link-hover text-sm">Belum punya akun? Register.</a>
+            <a href="{{ url_for('register') }}" class="link link-hover text-sm text-primary font-bold uppercase">Belum
+                punya akun? Register.</a>
             {% endif %}
 
         </div>

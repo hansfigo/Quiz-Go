@@ -1,36 +1,35 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="max-w-3xl mx-auto">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <h2 class="card-title justify-center text-3xl mb-6 text-primary font-bold tracking-widest uppercase">🏆
-                Leaderboard 🏆</h2>
+    <div class="bg-black border-4 border-white p-2">
+        <div class="bg-primary p-4 mb-4">
+            <h2 class="text-center text-4xl text-black font-black tracking-widest uppercase italic">🏆 LEADERBOARD 🏆
+            </h2>
+        </div>
 
-            <div class="overflow-x-auto">
-                <table class="table table-zebra table-lg">
-                    <!-- head -->
-                    <thead>
-                        <tr class="bg-base-200 text-base-content uppercase">
-                            <th>#</th>
-                            <th>Nickname</th>
-                            <th class="text-right">Skor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for user in users %}
-                        <tr class="hover">
-                            <th>
-                                {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{%
-                                else %}{{ loop.index }}{% endif %}
-                            </th>
-                            <td class="font-bold">{{ user.nickname }}</td>
-                            <td class="text-right font-mono font-bold text-accent">{{ user.score }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
+        <div class="overflow-x-auto">
+            <table class="table w-full">
+                <!-- head -->
+                <thead>
+                    <tr class="border-b-4 border-white text-white uppercase text-lg">
+                        <th class="bg-transparent pl-8">#</th>
+                        <th class="bg-transparent">Nickname</th>
+                        <th class="text-right bg-transparent pr-8">Score</th>
+                    </tr>
+                </thead>
+                <tbody class="text-white">
+                    {% for user in users %}
+                    <tr class="hover:bg-gray-900 border-b border-gray-800">
+                        <th class="pl-8 text-2xl">
+                            {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{%
+                            else %}<span class="font-mono text-gray-500">0{{ loop.index }}</span>{% endif %}
+                        </th>
+                        <td class="font-bold text-xl tracking-wide">{{ user.nickname }}</td>
+                        <td class="text-right font-mono font-bold text-secondary text-2xl pr-8">{{ user.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
@@ -47,11 +46,12 @@
                     if (rank == 1) rank = '🥇';
                     else if (rank == 2) rank = '🥈';
                     else if (rank == 3) rank = '🥉';
+                    else rank = `<span class="font-mono text-gray-500">0${rank}</span>`;
 
-                    let row = `<tr class="hover">
-                        <th>${rank}</th>
-                        <td class="font-bold">${user.nickname}</td>
-                        <td class="text-right font-mono font-bold text-accent">${user.score}</td>
+                    let row = `<tr class="hover:bg-gray-900 border-b border-gray-800">
+                        <th class="pl-8 text-2xl">${rank}</th>
+                        <td class="font-bold text-xl tracking-wide">${user.nickname}</td>
+                        <td class="text-right font-mono font-bold text-secondary text-2xl pr-8">${user.score}</td>
                     </tr>`;
                     tbody.innerHTML += row;
                 });
